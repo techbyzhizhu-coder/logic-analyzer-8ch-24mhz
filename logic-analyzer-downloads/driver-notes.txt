@@ -1,0 +1,43 @@
+DRIVERS AND RUNTIME COMPONENTS
+==============================
+
+1. 01_zadig-2.9.exe - Windows USB driver binding tool
+
+Use Zadig to bind a supported FX2-style logic analyzer to WinUSB for
+PulseView. This is not a serial-port driver.
+
+Procedure:
+  1. Connect the analyzer with its USB-A to Mini-USB data cable.
+  2. Close Logic 2 and other acquisition applications.
+  3. Open Zadig > Options > List All Devices.
+  4. Select only the actual analyzer. Depending on the unit, the name may
+     be Saleae Logic (0925:3881), Cypress FX2LP No EEPROM Device
+     (04B4:8613), or WestBridge. Confirm device identity before proceeding.
+  5. Select WinUSB as the target, then Install Driver / Replace Driver.
+  6. Wait for success, then scan in PulseView with the fx2lafw USB driver.
+
+Do not replace the driver of a keyboard, mouse, webcam or unrelated USB
+device. A USB name or ID alone does not prove software compatibility.
+
+2. 02_VC_redist.x64.exe - Microsoft Visual C++ x64 runtime
+
+Install this runtime if PulseView reports a missing MSVCP140.dll or
+VCRUNTIME140.dll. Follow the installer, then reopen PulseView. The
+included Windows distribution normally contains its decoder Python
+runtime; a separate system Python installation is not usually needed.
+
+3. 03_CH343SER.EXE - Compatible development-board serial bridge driver
+
+This installer is for an OpenS3-CAM or other board that actually uses a
+CH343 bridge. Use it when that bridge is not recognized or shows a
+driver warning. It does not drive the logic analyzer. The board's upload
+COM port and the analyzer's native USB connection are separate devices.
+
+Changing applications:
+Only one application should own the analyzer at a time. Windows driver
+binding may need to change when switching between PulseView and a
+supported Logic 2 device. Restore only the correct vendor driver;
+automatic recovery after uninstalling a binding is not guaranteed.
+
+Read 03-logic2-tutorial.pdf and 04-pulseview-tutorial.pdf for the complete
+illustrated workflows. Installer binaries in this package are unchanged.

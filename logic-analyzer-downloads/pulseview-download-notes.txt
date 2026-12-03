@@ -1,0 +1,50 @@
+PULSEVIEW - DOWNLOADS, DECODERS AND UPDATES
+===========================================
+
+PulseView is the sigrok graphical acquisition and decoding application.
+It supports a broad collection of bus and device decoders, including
+stacked decoding for supported devices. The exact decoder list depends
+on the installed libsigrokdecode version.
+
+Official download and documentation pages:
+  https://sigrok.org/wiki/Downloads
+  https://sigrok.org/wiki/Fx2lafw
+  https://github.com/sigrokproject/pulseview/blob/master/manual/decoders.txt
+
+Offline Windows x64 installer included:
+  pulseview-NIGHTLY-x86_64-release-installer.exe
+
+Download endpoints supplied with the original package:
+  Windows x64 Nightly:
+  https://sigrok.org/download/binary/pulseview/pulseview-NIGHTLY-x86_64-release-installer.exe
+
+  Windows x86 Nightly:
+  https://sigrok.org/download/binary/pulseview/pulseview-NIGHTLY-i686-release-installer.exe
+
+  macOS DMG:
+  https://sigrok.org/download/binary/pulseview/PulseView-NIGHTLY.dmg
+
+Ubuntu / Debian installation:
+  sudo apt update
+  sudo apt install pulseview sigrok-firmware-fx2lafw
+
+Nightly means development snapshot, not a stability guarantee. Check
+the official project page, release notes and your operating system.
+
+Windows first-use checklist:
+  1. Install PulseView and the required acquisition / decoder components.
+  2. Install 02_VC_redist.x64.exe if a required Visual C++ DLL is missing.
+  3. Close other capture software.
+  4. In Zadig, enable Options > List All Devices, identify the analyzer,
+     choose WinUSB and apply Install Driver / Replace Driver.
+  5. In PulseView, choose Connect to Device > fx2lafw > USB > Scan.
+  6. Select the real eight-channel device and confirm D0-D7 are present.
+
+Decoding:
+Add the bus decoder first and assign the correct signal channels.
+Use Stack Decoder to interpret a supported device's actual transactions.
+A write-only address probe cannot generate a date or sensor measurement
+that was never transmitted. Export annotations for text analysis and
+save the native session to retain the waveform.
+
+See 04-pulseview-tutorial.pdf for the English illustrated tutorial.

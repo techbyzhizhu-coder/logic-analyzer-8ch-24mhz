@@ -1,0 +1,48 @@
+LOGIC 2 - DOWNLOADS AND INSTALLATION NOTES
+=========================================
+
+Features covered in the English tutorial:
+  - Digital waveform capture, zooming and trigger configuration.
+  - UART, I2C and SPI protocol analyzers.
+  - Timing markers, decoded-data tables and raw-data export.
+  - Supported high-level analyzer extensions.
+
+Offline installer included:
+  Logic-2.4.48-windows-x64.exe
+
+Official download page:
+  https://www.saleae.com/downloads/
+
+Download endpoints supplied with the original package:
+  Windows x64, fixed version 2.4.48:
+  https://downloads2.saleae.com/logic2/Logic-2.4.48-windows-x64.exe
+
+  macOS, Apple silicon:
+  https://logic2api.saleae.com/download?os=osx&arch=arm64
+
+  macOS, Intel:
+  https://logic2api.saleae.com/download?os=osx&arch=x64
+
+  Linux x64, AppImage:
+  https://logic2api.saleae.com/download?os=linux&arch=x64
+
+Use the official page to confirm current releases, operating-system
+requirements and supported hardware. A generic FX2 analyzer is not
+guaranteed to work simply because it has a familiar USB identifier.
+
+Windows installation:
+Run the installer, follow its instructions and verify real device
+detection. Some installations store drivers in:
+  C:\Program Files\Logic\Drivers
+
+The analyzer is not a virtual COM port. Do not install a CH340, CP2102
+or CH343 serial driver for it. Those drivers relate to separate boards.
+
+After a Zadig / WinUSB change:
+Close PulseView. Inspect the analyzer driver in Device Manager and
+restore the correct vendor driver for supported hardware. Removing an
+old driver binding and reconnecting may restore an installed package;
+if it does not, repair or reinstall the appropriate driver. Do not force
+an incompatible driver model.
+
+See 03-logic2-tutorial.pdf for the English illustrated tutorial.
